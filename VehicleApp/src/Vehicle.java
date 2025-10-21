@@ -1,10 +1,12 @@
-import javax.print.DocFlavor;
+
+import java.util.Scanner;
 
 public class Vehicle {
     String Make;
     String Model;
     int NumberOfWheels;
     int NumberOfPassagers;
+    private Object input;
 
     public Vehicle() {
         Make = "BYD";
@@ -19,5 +21,20 @@ public class Vehicle {
         NumberOfWheels = wheels;
         NumberOfPassagers = passengers;
     }
+    
+    public Vehicle addVehicle(Scanner input){
+        System.out.println("品牌：");
+        String make = input.nextLine();
+        System.out.println("型号：");
+        String model = input.nextLine();
+        System.out.println("车轮数量：");
+        int wheels = input.nextInt();
+        System.out.println("乘客数量：");
+        int passengers = input.nextInt();
+        input.nextLine();
+        Vehicle vehicle;
+        return vehicle= new Vehicle(make,model,wheels,passengers);
+    }
+    
 
 }
